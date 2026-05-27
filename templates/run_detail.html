@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Run #{{ run.run_id }}</h2>
+  <dl>
+    <dt>Status</dt><dd><span class="status {{ run.status }}">{{ run.status }}</span></dd>
+    <dt>Created</dt><dd>{{ run.created_at }}</dd>
+    <dt>Datasets</dt><dd>{{ run.dataset_count }}</dd>
+    <dt>Issues</dt><dd>{{ run.issue_count }}</dd>
+  </dl>
+  <p><a class="button-link" href="/runs/{{ run.run_id }}/report">Download Markdown report</a></p>
+</section>
+
+<section class="panel">
+  <h2>Report preview</h2>
+  <pre>{{ run.report }}</pre>
+</section>
+{% endblock %}

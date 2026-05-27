@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid">
+  <article class="panel">
+    <h2>Run validation</h2>
+    <p>Validate the sample SaaS billing datasets and save a run report.</p>
+    <form action="/validate" method="post">
+      <input type="hidden" name="source" value="sample">
+      <button type="submit">Validate sample data</button>
+    </form>
+  </article>
+  <article class="panel">
+    <h2>Upload CSVs</h2>
+    <p>Upload replacement CSV files, then validate uploaded data from the datasets page.</p>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <input type="file" name="files" multiple accept=".csv">
+      <button type="submit">Upload</button>
+    </form>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Sample datasets</h2>
+  <table>
+    <thead><tr><th>Dataset</th><th>File</th><th>Bytes</th></tr></thead>
+    <tbody>
+      {% for dataset in datasets %}
+      <tr><td>{{ dataset.name }}</td><td>{{ dataset.file }}</td><td>{{ dataset.size }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Recent runs</h2>
+  {% if runs %}
+  <table>
+    <thead><tr><th>Run</th><th>Status</th><th>Datasets</th><th>Issues</th><th>Created</th></tr></thead>
+    <tbody>
+      {% for run in runs %}
+      <tr>
+        <td><a href="/runs/{{ run.run_id }}">#{{ run.run_id }}</a></td>
+        <td><span class="status {{ run.status }}">{{ run.status }}</span></td>
+        <td>{{ run.dataset_count }}</td>
+        <td>{{ run.issue_count }}</td>
+        <td>{{ run.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No runs yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

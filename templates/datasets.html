@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Datasets</h2>
+  <table>
+    <thead><tr><th>Dataset</th><th>File</th><th>Bytes</th></tr></thead>
+    <tbody>
+      {% for dataset in datasets %}
+      <tr><td>{{ dataset.name }}</td><td>{{ dataset.file }}</td><td>{{ dataset.size }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form action="/validate" method="post" class="actions">
+    <input type="hidden" name="source" value="sample">
+    <button type="submit">Validate sample data</button>
+  </form>
+  <form action="/validate" method="post" class="actions">
+    <input type="hidden" name="source" value="upload">
+    <button type="submit">Validate uploaded data</button>
+  </form>
+</section>
+{% endblock %}
